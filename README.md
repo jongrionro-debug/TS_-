@@ -2,7 +2,7 @@
 
 시계열 데이터 분석 및 실습 과목 프로젝트(Group 5). FreeInference agentic trace에서 **LLM 요청이 시작될 때 그 요청의 completion 토큰 P10/P50/P90을 예측**하고, 세션 상태가 현재 요청 정보·직전 출력 lag 이상으로 기여하는지 검증한다. 요청별 예측은 10분 출력 토큰 수요 뷰로 모아 보인다.
 
-현재 상태: 1~13주 데이터 감사·EDA·A/L/B 특징·기준선 4종과 LightGBM validation 비교·세션 bootstrap CI까지 구현·실행했다. [주 지표 B−L CI](freeinference/outputs/models/models.md)는 validation 개선을 보였으며 최종 test는 미실행이다. 현재 입력 기반 연결과 엄격 완료 시각 조건을 적용한다. 연구 정의·시점 계약·평가는 [docs/project.md](docs/project.md), 결정 이유는 [ADR 0005](docs/adr/0005-freeinference-agentic-trace.md).
+현재 상태: 1~13주 데이터 감사·EDA·A/L/B 특징·기준선 4종과 LightGBM validation 비교·세션 bootstrap CI까지 구현·실행했다. [주 지표 B−L CI](freeinference/outputs/models/models.md)는 validation 개선을 보였으며 최종 test(14~16주) 1회 평가에서 B−L 개선을 확인했다([최종 평가](freeinference/outputs/final/final.md)). 최종 발표용 10분 총수요 직접 예측·용량 계획은 [최종 발표 실험](freeinference/presentation/README.md)에 있다. 현재 입력 기반 연결과 엄격 완료 시각 조건을 적용한다. 연구 정의·시점 계약·평가는 [docs/project.md](docs/project.md), 결정 이유는 [ADR 0005](docs/adr/0005-freeinference-agentic-trace.md).
 
 ```
 요청 i (세션 S, step k)      start_ms ──────────── end_ms
@@ -56,6 +56,10 @@ FREEINFERENCE_DATA_DIR=~/data/freeinference/bb26cf7 OPENBLAS_NUM_THREADS=1 ~/.ve
 ## 최종 test 1회 평가 재현
 
 최종 test(14~16주)는 #48에서 사용자 승인 후 1회 실행했다. 같은 revision의 1~13주와 14~16주 `manifest.json`·`processed/`를 별도 폴더에 두고, Hugging Face LFS sha256으로 만든 `expected_sha256.json`을 함께 둔다. `FREEINFERENCE_FINAL_DATA_DIR`이 그 폴더를 가리키게 하고 `OPENBLAS_NUM_THREADS=1 python -m freeinference.final`을 실행한다. [최종 평가](freeinference/outputs/final/final.md)와 [집계 JSON](freeinference/outputs/final/final.json)이 이미 있으면 실행을 거부한다. test 재평가는 하지 않는다.
+
+## 최종 발표 실험 재현
+
+10분 총수요 직접 예측, 요청 합산 비교, 용량 계획, 목업·발표 자료 생성은 [freeinference/presentation](freeinference/presentation/README.md)의 실행 순서를 따른다. 1~13주만 쓰며 결과는 [outputs/presentation](freeinference/outputs/presentation/presentation.md)에 있다.
 
 ## 검증
 

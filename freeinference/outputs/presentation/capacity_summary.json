@@ -1,0 +1,27 @@
+{
+ "LightGBM \uc9c1\uc811 \uc608\uce21 (\uc0c1\ub300 \uc218\uc900)": {
+  "server_hours_at_5pct": 1637.6666666666667,
+  "unserved_at_5pct": 1.8980002069724633
+ },
+ "\uc9c1\uc804 \uac12": {
+  "server_hours_at_5pct": 1957.0,
+  "unserved_at_5pct": 1.7370544772130934
+ },
+ "ETS": {
+  "server_hours_at_5pct": 2115.8333333333335,
+  "unserved_at_5pct": 1.950590028317596
+ },
+ "\uacc4\uc808 naive (\ud558\ub8e8 \uc804)": {
+  "server_hours_at_5pct": null,
+  "unserved_at_5pct": null
+ },
+ "static": {
+  "server_hours": 6552.0
+ },
+ "relative_P90": {
+  "server_hours": 1616.5,
+  "short_pct": 4.894179894179894,
+  "unserved_pct": 2.0698974295927233
+ },
+ "needed_server_hours_oracle": 1149.1666666666667
+}
