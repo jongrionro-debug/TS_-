@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>서빙 용량 콘솔</title>
+<meta name="claude:search" content="LLM 서빙 운영자를 위한 용량 콘솔 목업이다. 서버 한 대를 육각형 하나로 그린 벌집 화면에서 켜진 서버는 부하에 따라 초록, 노랑, 주황, 빨강으로 물들고, 맨 위 한 줄에 시계열 예측이 다음 10분에 서버를 몇 대 켜 두면 되는지 알려 준다. 재생 버튼과 시간 슬라이더로 3주를 10분 단위로 넘겨 볼 수 있다. GPU 허니콤 대시보드, 오토스케일링 화면이라고도 부를 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d8d8d4,#1a1a19);--ink:light-dark(#111110,#ecece8);--mute:light-dark(#55554f,#a3a39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--mute)}
+.con{--c:#0e1013;--tx:#d9dce1;--tm:#8a909a;--ln:#2a2f36;--acc:#e8b84a;background:var(--c);color:var(--tx);border-radius:14px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);padding:clamp(16px,2.4vw,28px);display:grid;gap:18px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
+.hd .t{font-weight:600;color:#fff}.hd .m{color:var(--tm);font-size:14px}
+.clock{font:500 15px "JetBrains Mono",ui-monospace,monospace;color:#fff}
+.agent{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:14px 18px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.say{font-size:clamp(17px,2.1vw,22px);line-height:1.35;color:#fff}
+.say b{color:var(--acc);font-weight:600}
+.sub{grid-column:2/4;color:var(--tm);font-size:14px}
+.act{font:600 15px "Hanken Grotesk",sans-serif;border-radius:999px;padding:6px 14px;white-space:nowrap;background:#23272d;color:#fff}
+.act.up{background:var(--acc);color:#111}
+.hive{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
+.hive .lbl{font:600 15px "Hanken Grotesk",sans-serif;text-anchor:middle;pointer-events:none}
+.hive .val{font:500 13px "JetBrains Mono",monospace;text-anchor:middle;pointer-events:none}
+.hive polygon{transition:fill .35s,stroke .35s}
+.hive g:focus-visible polygon{stroke:#ffe600;stroke-width:4}
+.hive g{outline:none}
+.wake polygon{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.35}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;color:var(--tm)}
+.legend i{display:inline-block;width:14px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-right:6px;vertical-align:-2px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ctl button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--ln);background:#181b20;color:#fff;font:15px "Hanken Grotesk",sans-serif;cursor:pointer;padding:0 12px}
+.ctl input{flex:1;min-height:44px;accent-color:var(--acc)}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--ln);padding-top:14px;font-size:14px;color:var(--tm)}
+.foot b{color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.sr{position:absolute;left:-9999px}
+@media(max-width:600px){.agent{grid-template-columns:auto 1fr}.act{grid-column:2;justify-self:start}.sub{grid-column:1/3}}
+@media(prefers-reduced-motion:reduce){.wake polygon{animation:none}.hive polygon{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>서빙 용량 콘솔</h1>
+<p class="lead">서버 한 대가 육각형 하나예요. 시계열 예측이 다음 10분에 몇 대를 켜 두면 되는지 맨 위에 한 줄로 알려 줘요.</p>
+<div class="con">
+  <div class="hd"><span><span class="t">LLM 서빙 풀</span> <span class="m">· 서버 13대 · 10분마다 조정</span></span><span class="clock" id="clock"></span></div>
+  <div class="agent" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="say" id="say"></span>
+    <span class="act" id="act"></span>
+    <span class="sub" id="sub"></span>
+  </div>
+  <svg class="hive" id="hive" role="group" aria-label="서버 13대 상태"></svg>
+  <div class="legend">
+    <span><i style="background:#4cc38a"></i>여유 (60% 미만)</span>
+    <span><i style="background:#e8c547"></i>보통 (60~85%)</span>
+    <span><i style="background:#f08a3c"></i>바쁨 (85~100%)</span>
+    <span><i style="background:#ef5a5a"></i>부족 (100% 넘음)</span>
+    <span><i style="background:transparent;box-shadow:inset 0 0 0 2px #e8b84a"></i>켜는 중</span>
+    <span><i style="background:#22262c"></i>꺼짐</span>
+  </div>
+  <div class="ctl">
+    <button id="prev" aria-label="10분 전">◀</button>
+    <button id="play" aria-label="재생">▶ 재생</button>
+    <button id="next" aria-label="10분 후">▶</button>
+    <label class="sr" for="t">시간</label><input id="t" type="range" min="0" step="1">
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<p class="note">수요와 예측 구간(P10~P90)은 검증 기간(11~13주) FreeInference 실제 10분 총 출력 토큰과 우리 모델의 값이에요. 서버 1대는 초당 50토큰, 10분에 3만 토큰을 처리한다고 가정했고, 켜는 대수는 P90 예측을 3만으로 나눠 올림한 값이에요. 서버별 부하 차이는 보기 좋게 넣은 예시예요.</p>
+</div></div>
+<script>
+{
+const D = /*CAP*/null;
+const CAP = 30000, POOL = 13, N = D.y.length;
+const $ = s => document.querySelector(s);
+const need = i => Math.max(1, Math.ceil(D.p90[Math.min(i, N - 1)] / CAP));
+const man = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '만' : Math.round(v).toLocaleString('ko-KR');
+const DAYS = '일월화수목금토';
+const when = i => { const d = new Date(D.t0 + i * 600000); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${DAYS[d.getUTCDay()]}) ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const color = u => u < .6 ? '#4cc38a' : u < .85 ? '#e8c547' : u <= 1 ? '#f08a3c' : '#ef5a5a';
+const word = u => u < .6 ? '여유' : u < .85 ? '보통' : u <= 1 ? '바쁨' : '부족';
+
+// honeycomb layout: rows of 4-5-4, pointy-top hexes; servers light up from the centre outwards
+const R = 60, W = Math.sqrt(3) * R, rows = [4, 5, 4], cells = [];
+rows.forEach((n, r) => { for (let c = 0; c < n; c++) cells.push({ x: W / 2 + 8 + c * (W + 6) + (5 - n) * (W + 6) / 2, y: R + 8 + r * (1.5 * R + 6) }); });
+const cx = cells.reduce((a, c) => a + c.x, 0) / cells.length, cy = cells[6].y;
+const order = cells.map((c, k) => k).sort((a, b) => Math.hypot(cells[a].x - cx, cells[a].y - cy) - Math.hypot(cells[b].x - cx, cells[b].y - cy) || a - b);
+const hex = (x, y, r) => Array.from({ length: 6 }, (_, k) => { const a = Math.PI / 180 * (60 * k - 90); return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const svg = $('#hive'), NS = 'http://www.w3.org/2000/svg';
+const vw = 5 * (W + 6) + 10, vh = 2 * (1.5 * R + 6) + 2 * R + 16;
+svg.setAttribute('viewBox', `0 0 ${vw.toFixed(0)} ${vh.toFixed(0)}`);
+const G = order.map((k, s) => {
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'img');
+  g.innerHTML = `<title></title><polygon points="${hex(cells[k].x, cells[k].y, R - 3)}" stroke-width="2.5"/><text class="lbl" x="${cells[k].x}" y="${cells[k].y - 4}">S${String(s + 1).padStart(2, '0')}</text><text class="val" x="${cells[k].x}" y="${cells[k].y + 18}"></text>`;
+  svg.appendChild(g); return g;
+});
+
+let t = 0, timer = null;
+function draw() {
+  const on = need(t), nx = need(t + 1), load = D.y[t] / (on * CAP);
+  $('#clock').textContent = when(t);
+  G.forEach((g, s) => {
+    const [ti, poly, , val] = g.children;
+    let fill, stroke = 'none', dash = '', tc = '#0b0d0f', v, label;
+    g.classList.toggle('wake', false);
+    if (s < on) {
+      const u = Math.max(0, load * (1 + .16 * Math.sin(s * 2.3 + t * .7) - .08 * Math.cos(s * 1.7)));
+      fill = color(u); v = Math.round(u * 100) + '%'; label = `서버 ${s + 1}: 켜짐, 부하 ${v} (${word(u)})`;
+      if (s >= nx) { stroke = '#ffffff'; dash = '6 5'; label += ', 다음 10분에 끔'; v += ' · 끔'; }
+    } else if (s < nx) {
+      fill = 'transparent'; stroke = '#e8b84a'; tc = '#e8b84a'; v = '켜는 중'; label = `서버 ${s + 1}: 다음 10분에 켬`; g.classList.add('wake');
+    } else { fill = '#22262c'; tc = '#5b616b'; v = '꺼짐'; label = `서버 ${s + 1}: 꺼짐`; }
+    poly.setAttribute('fill', fill); poly.setAttribute('stroke', stroke); poly.setAttribute('stroke-dasharray', dash);
+    g.querySelectorAll('text').forEach(x => x.setAttribute('fill', tc));
+    val.textContent = v; ti.textContent = label; g.setAttribute('aria-label', label);
+  });
+  const d = nx - on;
+  $('#say').innerHTML = `다음 10분은 서버 <b>${nx}대</b>면 돼요`;
+  const act = $('#act');
+  act.textContent = d > 0 ? `${d}대 더 켜기` : d < 0 ? `${-d}대 끄기` : '그대로 두기';
+  act.className = 'act' + (d > 0 ? ' up' : '');
+  $('#sub').textContent = `다음 10분 예상 수요 ${man(D.p10[Math.min(t + 1, N - 1)])}~${man(D.p90[Math.min(t + 1, N - 1)])} 토큰 · 지금 ${on}대 켜짐, 평균 부하 ${Math.round(load * 100)}%`;
+  $('#t').value = t;
+}
+const go = i => { t = (i + N) % N; draw(); };
+$('#t').max = N - 1;
+$('#t').addEventListener('input', e => go(+e.target.value));
+$('#prev').onclick = () => go(t - 1);
+$('#next').onclick = () => go(t + 1);
+$('#play').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('#play').textContent = '▶ 재생'; $('#play').setAttribute('aria-label', '재생'); return; }
+  timer = setInterval(() => go(t + 1), 700); $('#play').textContent = '❚❚ 멈춤'; $('#play').setAttribute('aria-label', '멈춤');
+};
+let hours = 0, shortSlots = 0;
+for (let i = 0; i < N; i++) { const on = need(i); hours += on; if (D.y[i] > on * CAP) shortSlots++; }
+$('#foot').innerHTML = `<span>3주 동안 <b>${Math.round(hours / 6).toLocaleString('ko-KR')} 서버·시간</b></span><span>13대 다 켜 두면 <b>${(POOL * N / 6).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}</b></span><span>절약 <b>${Math.round((1 - hours / (POOL * N)) * 100)}%</b></span><span>모자랐던 10분 <b>${(shortSlots / N * 100).toFixed(1)}%</b></span>`;
+go(/*START*/1);
+}
+</script>
+</body>
+</html>

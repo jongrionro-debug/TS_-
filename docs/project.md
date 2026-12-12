@@ -1,8 +1,9 @@
 # 프로젝트: 에이전트 세션 상태로 LLM 요청의 출력 토큰 수요 예측
 
 - 과목: 시계열 데이터 분석 및 실습 (Group 5, "Forecasting LLM Token Demand with Conversation State")
-- 최종 갱신일: 2026-11-10
+- 최종 갱신일: 2026-12-12
 - 현재 상태: **1~13주 감사·EDA·A/L/B/C 특징·고정 분할·기준선 4종과 LightGBM validation 비교·세션 bootstrap CI 구현·실행 완료. C−B·C−L은 보조 결과로 보고한다.** [모델 결과](../freeinference/outputs/models/models.md)의 주 지표 CI 상한 < 0으로 validation에서 B가 L보다 개선했다. **최종 test(14~16주) 1회 평가에서 B−L = −11.12, 세션 bootstrap 95% CI [−11.61, −10.62]로 "test에서 B가 L보다 개선"이 최종 결론이다**([최종 평가](../freeinference/outputs/final/final.md), [집계 JSON](../freeinference/outputs/final/final.json)). 현재 입력 기반 연결과 엄격 완료 조건을 적용한다. [기준선 지표·CI](../freeinference/outputs/baselines/baselines.md), [특징 산출물](../freeinference/outputs/features/features.json), 연구 결정은 [ADR 0005](adr/0005-freeinference-agentic-trace.md)를 따른다.
+- 최종 발표(2026-12-12): 1~13주로 10분 총수요를 예측 시점에 직접 예측하는 비교(최근 수준 대비 LightGBM validation WAPE 0.349, 직전 값 0.393)와 서버 용량 계획을 추가했다. 요청 단위 결론은 바꾸지 않는다. [결과](../freeinference/outputs/presentation/presentation.md), [코드](../freeinference/presentation/README.md).
 - 이전 연구: WildChat 현재 프롬프트 응답 길이 예측(최종 test 완료)은 태그 `wildchat-final`에 보존한다. 이 문서의 수치·정의와 섞지 않는다.
 
 ## 1. 연구 질문

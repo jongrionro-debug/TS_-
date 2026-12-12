@@ -1,0 +1,274 @@
+{
+ "10": {
+  "mae": 18051.392983992853,
+  "wape": 0.34935346950291724,
+  "bias": -5255.817477188969,
+  "rmse": 26933.91908428995,
+  "coverage_80": 0.8121693121693122,
+  "mean_width": 59135.16513866792,
+  "mean_pinball": 5844.3321560013055,
+  "selection": {
+   "P10": {
+    "settings": {
+     "num_leaves": 31,
+     "min_data_in_leaf": 50,
+     "learning_rate": 0.05
+    },
+    "rounds": 177,
+    "holdout_pinball": 2302.6951570851734,
+    "top_features": [
+     "lag1_known_r",
+     "mean_day_r",
+     "newsess_lag1_r",
+     "lag_day_r",
+     "lag2_known_r",
+     "lag6_r",
+     "lag3_r",
+     "count_lag1_r"
+    ]
+   },
+   "P50": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 69,
+    "holdout_pinball": 6447.183629143068,
+    "top_features": [
+     "newsess_lag1_r",
+     "lag1_known_r",
+     "mean_3_6_r",
+     "mean_day_r",
+     "count_lag1_r",
+     "lag_week_r",
+     "lag_day_r",
+     "hour"
+    ]
+   },
+   "P90": {
+    "settings": {
+     "num_leaves": 31,
+     "min_data_in_leaf": 50,
+     "learning_rate": 0.05
+    },
+    "rounds": 171,
+    "holdout_pinball": 3920.068927815983,
+    "top_features": [
+     "lag1_known_r",
+     "newsess_lag1_r",
+     "mean_day_r",
+     "tok_per_req",
+     "hour",
+     "count_lag1_r",
+     "lag_week_r",
+     "lag6_r"
+    ]
+   }
+  }
+ },
+ "5": {
+  "mae": 9918.654161339437,
+  "wape": 0.3839167699840324,
+  "bias": -3310.020865676369,
+  "rmse": 15550.462930709613,
+  "coverage_80": 0.8197751322751323,
+  "mean_width": 31666.57584273005,
+  "mean_pinball": 3224.649842218491,
+  "selection": {
+   "P10": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 361,
+    "holdout_pinball": 1242.839656802126,
+    "top_features": [
+     "lag1_known_r",
+     "newsess_lag1_r",
+     "mean_day_r",
+     "lag4_r",
+     "count_lag1_r",
+     "lag2_known_r",
+     "lag3_r",
+     "lag6_r"
+    ]
+   },
+   "P50": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 276,
+    "holdout_pinball": 3569.368145035415,
+    "top_features": [
+     "mean_day_r",
+     "lag1_known_r",
+     "mean_3_6_r",
+     "count_lag1_r",
+     "hour",
+     "count_lag_day_r",
+     "lag_week_r",
+     "lag3_r"
+    ]
+   },
+   "P90": {
+    "settings": {
+     "num_leaves": 31,
+     "min_data_in_leaf": 50,
+     "learning_rate": 0.05
+    },
+    "rounds": 137,
+    "holdout_pinball": 2163.7793257571293,
+    "top_features": [
+     "lag1_known_r",
+     "mean_day_r",
+     "lag_day_r",
+     "newsess_lag1_r",
+     "hour",
+     "count_lag1_r",
+     "mean_3_6_r",
+     "tok_per_req"
+    ]
+   }
+  }
+ },
+ "30": {
+  "mae": 48254.26606330184,
+  "wape": 0.31129260185959223,
+  "bias": -16393.622356532855,
+  "rmse": 69754.3775456348,
+  "coverage_80": 0.8313492063492064,
+  "mean_width": 169003.07259952498,
+  "mean_pinball": 15650.947858543717,
+  "selection": {
+   "P10": {
+    "settings": {
+     "num_leaves": 31,
+     "min_data_in_leaf": 50,
+     "learning_rate": 0.05
+    },
+    "rounds": 99,
+    "holdout_pinball": 6655.151266444223,
+    "top_features": [
+     "lag1_known_r",
+     "count_lag2_r",
+     "lag_day_r",
+     "mean_day_r",
+     "lag2_known_r",
+     "mean_3_6_r",
+     "lag6_r",
+     "newsess_lag1_r"
+    ]
+   },
+   "P50": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 54,
+    "holdout_pinball": 17356.474559907852,
+    "top_features": [
+     "newsess_lag1_r",
+     "lag1_known_r",
+     "mean_3_6_r",
+     "mean_day_r",
+     "count_lag1_r",
+     "hour",
+     "lag_day_r",
+     "count_lag_day_r"
+    ]
+   },
+   "P90": {
+    "settings": {
+     "num_leaves": 31,
+     "min_data_in_leaf": 50,
+     "learning_rate": 0.05
+    },
+    "rounds": 88,
+    "holdout_pinball": 10075.839472590607,
+    "top_features": [
+     "lag1_known_r",
+     "newsess_lag1_r",
+     "mean_day_r",
+     "hour",
+     "lag_week_r",
+     "lag5_r",
+     "count_lag1_r",
+     "lag4_r"
+    ]
+   }
+  }
+ },
+ "60": {
+  "mae": 93959.36999391229,
+  "wape": 0.30307016498938416,
+  "bias": -33846.95974132645,
+  "rmse": 134376.08111307592,
+  "coverage_80": 0.7321428571428571,
+  "mean_width": 297608.5573918616,
+  "mean_pinball": 30417.251637966318,
+  "selection": {
+   "P10": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 210,
+    "holdout_pinball": 12659.513421154048,
+    "top_features": [
+     "lag1_known_r",
+     "lag5_r",
+     "lag_day_r",
+     "count_lag1_r",
+     "mean_day_r",
+     "lag4_r",
+     "hour",
+     "lag_week_r"
+    ]
+   },
+   "P50": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 50,
+    "holdout_pinball": 31173.398879578133,
+    "top_features": [
+     "lag1_known_r",
+     "hour",
+     "count_lag1_r",
+     "newsess_lag1_r",
+     "mean_day_r",
+     "lag2_known_r",
+     "lag3_r",
+     "lag_week_r"
+    ]
+   },
+   "P90": {
+    "settings": {
+     "num_leaves": 15,
+     "min_data_in_leaf": 20,
+     "learning_rate": 0.05
+    },
+    "rounds": 316,
+    "holdout_pinball": 16171.602444968661,
+    "top_features": [
+     "newsess_lag1_r",
+     "mean_day_r",
+     "lag6_r",
+     "lag5_r",
+     "lag_week_r",
+     "count_lag1_r",
+     "lag3_r",
+     "hour"
+    ]
+   }
+  }
+ }
+}
